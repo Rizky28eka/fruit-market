@@ -1,0 +1,13 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node (backend)
+node_modules/
+.env
+
+# Flutter (mobile)
+.dart_tool/
+build/
