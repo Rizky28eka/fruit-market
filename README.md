@@ -1,169 +1,101 @@
-# Fruit Market: A Cross-Platform E-commerce Application
+<div align="right">
 
-**Mobile-first fruit shopping experience.**
+**English** · [Bahasa Indonesia](README.id.md)
 
-## Project Overview
-The Fruit Market project is a comprehensive full-stack e-commerce application designed for buying and selling fruits. It features a cross-platform mobile application built with Flutter for the frontend and a robust Node.js backend for API services and database management. The application aims to provide a seamless experience for customers to browse, purchase, and manage fruit orders, while also offering administrative and delivery functionalities.
+</div>
 
-## Problem Statement
-In today's digital age, many local fruit vendors lack an online presence, limiting their reach and convenience for customers. Customers often face challenges with traditional shopping methods, such as limited product information, inconvenient payment options, and time-consuming physical visits. This project addresses these issues by providing a centralized, accessible, and efficient platform for fruit transactions.
+# Fruit Market: fruit shop with customer
 
-## Target Users / Use Cases
-*   **Customers:** Browse fruit catalog, add items to cart, place orders, track orders, manage profiles, view order history.
-*   **Fruit Vendors/Admins:** Manage fruit inventory, process orders, view sales data, manage user accounts.
-*   **Delivery Personnel:** Receive delivery assignments, update delivery status, manage delivery routes.
+[![Flutter](https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white)](#tech-stack)
+[![Dart](https://img.shields.io/badge/Dart-0175C2?style=flat-square&logo=dart&logoColor=white)](#tech-stack)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)](#tech-stack)
+[![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)](#tech-stack)
 
-## Tech Stack
-*   **Frontend:** Flutter (Dart)
-*   **Backend:** Node.js, Express.js
-*   **Database:** MySQL
-*   **Real-time Communication:** Socket.IO
+Fruit Market sells fruit online. Customers browse the catalogue, keep favourites, order and track delivery; admins manage categories, items, prices and orders; couriers handle their assignments. A Node.js and MySQL API with Socket.IO pushes order updates in real time.
 
-## Methodology / Workflow
-The project appears to follow a modular and component-based architecture, typical for Flutter and Node.js applications. The Flutter frontend utilizes a screen-based structure with common widgets, while the Node.js backend employs a clear separation of concerns with controllers, helpers, and routes, indicative of an MVC-like pattern.
+**Product form:** a full-stack project, a Flutter app (`fruit_market_flutter`) with three roles and an Express API (`fruit_market_node`) on MySQL. It runs locally; there is no hosted version.
 
-## Project Structure
+## Table of contents
 
+- [Background](#background)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Tech stack](#tech-stack)
+- [Testing](#testing)
+- [Status](#status)
+- [Getting started](#getting-started)
+- [Author](#author)
+
+## Background
+
+Many local fruit sellers have no online channel, and customers cannot see stock or delivery status. This project builds the three sides of a small delivery shop, the customer, the admin and the courier, on one API.
+
+## Features
+
+**Customers**
+- Sign up with country code and OTP, login and profile.
+- Fruit catalogue, favourites and cart.
+- Orders with history and status tracking.
+- Addresses and payment cards.
+
+**Admin and courier**
+- Admin dashboard to manage categories, items, prices, users and orders.
+- Courier screens for assigned deliveries.
+
+**Server**
+- Express REST API on MySQL, with the schema in `fruit_market_app.sql`.
+- Socket.IO for real-time order status.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    C["Customer app"] --> API["Express API<br/>Node.js"]
+    A["Admin screens"] --> API
+    K["Courier screens"] --> API
+    API --> DB[("MySQL")]
+    API -- "Socket.IO" --> C
 ```
-fruit-market/
-├── fruit_market_flutter/  # Flutter mobile application (Frontend)
-│   ├── lib/               # Dart source code
-│   │   ├── common/        # Common utilities, helpers, and services
-│   │   ├── common_widgets/# Reusable UI components
-│   │   └── screen/        # Application screens (e.g., login, home, cart, admin)
-│   ├── assets/            # Images, fonts, and other static assets
-│   └── ...
-└── fruit_market_node/     # Node.js backend API (Backend)
-    ├── app.js             # Main application entry point
-    ├── controllers/       # Business logic for API endpoints
-    ├── helpers/           # Database helpers and utility functions
-    ├── routes/            # API route definitions
-    ├── bin/               # Server startup script
-    ├── public/            # Static files
-    ├── config/            # Configuration files
-    └── ...
+
+## Tech stack
+
+| Layer | Technology |
+| --- | --- |
+| Language and framework | Flutter, Dart (SDK `^3.6.0`) |
+| Network | http, Socket.IO client |
+| On-device storage | shared_preferences |
+| Interface | intl, cached_network_image, fl_chart |
+| Device features | image_picker, geolocator |
+| Back end | Node.js, Express, Socket.IO |
+| Database | MySQL |
+
+## Testing
+
+No project tests yet. The only test is the counter test that `flutter create` generates, and it does not match this app.
+
+## Status
+
+A learning project that runs locally. Payment methods are shown but not processed, and the API has no deployment setup.
+
+## Getting started
+
+### Requirements
+
+- Flutter 3.27 or a later 3.x release (Dart SDK `^3.6.0`)
+- Node.js LTS and a MySQL server for the API.
+
+### Run
+
+```bash
+git clone https://github.com/Rizky28eka/fruit-market.git
+cd fruit-market/fruit_market_flutter
+flutter pub get
+flutter run
 ```
 
-## Key Features
-*   **User Authentication:** Secure login and registration for customers, admins, and delivery personnel.
-*   **Product Catalog:** Browse a wide variety of fruits with detailed descriptions.
-*   **Shopping Cart:** Add, remove, and manage items in the shopping cart.
-*   **Order Management:** Place new orders, view order history, and track order status.
-*   **User Profiles:** Manage personal information and delivery addresses.
-*   **Admin Panel:** Comprehensive dashboard for managing products, users, and orders.
-*   **Delivery Module:** Dedicated interface for delivery personnel to manage assignments.
-*   **Real-time Updates:** Socket.IO for real-time communication (e.g., order status updates).
-*   **Location Services:** Integration for delivery address management.
-*   **Payment Integration:** Support for multiple payment methods (e.g., PayPal, Google Pay, Visa - based on assets).
-*   **Favorites:** Mark and manage favorite fruits for quick access.
+Start the API first: in `fruit_market_node`, run `npm install`, import `fruit_market_app.sql` into a MySQL database, set the connection in `config/default.json`, then `npm start`. The app calls `http://localhost:3003` (`lib/common/globs.dart`); use your machine's IP when running on a phone.
 
-## Data Source & Preprocessing
-The application uses a MySQL database (`fruit_market_app.sql`) to store all application data, including user information, product details, orders, and more. Data is directly managed and accessed via the Node.js backend, with no explicit complex preprocessing steps visible within the provided project structure.
+## Author
 
-## Challenges & Solutions
-*   **Cross-Platform Development:** Utilized Flutter to build a single codebase for both Android and iOS, significantly reducing development time and effort.
-*   **API Integration:** Designed a RESTful API with Node.js and Express.js to handle communication between the frontend and the database, ensuring efficient data exchange.
-*   **State Management:** Implemented an appropriate state management solution in Flutter (e.g., Provider, BLoC) to handle complex UI states and data flow across the application.
-*   **Real-time Communication:** Integrated Socket.IO to enable instant updates for critical features like order status tracking, enhancing user experience.
-*   **Database Design:** Structured a relational database schema in MySQL to efficiently store and retrieve diverse application data.
-
-## Model Performance / Evaluation Metrics
-This project is an e-commerce application and does not involve machine learning models. Therefore, traditional model performance or evaluation metrics are not applicable. Performance is primarily measured by application responsiveness, API latency, and database query efficiency.
-
-## Results & Impact
-The Fruit Market application provides a functional and user-friendly platform that streamlines the process of buying and selling fruits online. It enhances convenience for customers and offers robust management tools for vendors and delivery personnel, demonstrating a complete full-stack e-commerce solution.
-
-## Demo / Screenshots
-*(Please insert screenshots or a link to a demo video here)*
-*   Screenshot 1: Login/Registration Screen
-*   Screenshot 2: Home Screen with Product Listings
-*   Screenshot 3: Shopping Cart View
-*   Screenshot 4: Order Tracking/History
-*   Screenshot 5: Admin Dashboard (if applicable)
-
-## Future Improvements
-*   Implement advanced search and filtering options for fruits.
-*   Add push notifications for order updates and promotions.
-*   Integrate more payment gateways.
-*   Develop a recommendation engine for personalized fruit suggestions.
-*   Enhance UI/UX with more animations and interactive elements.
-*   Implement a rating and review system for products and delivery.
-
-## Lessons Learned
-*   The importance of a well-structured API design for seamless frontend-backend communication.
-*   Effective state management is crucial for complex Flutter applications.
-*   Real-time communication significantly enhances user experience in dynamic applications.
-*   Database schema design directly impacts application performance and scalability.
-*   The benefits of using a cross-platform framework like Flutter for rapid mobile development.
-
-## Installation & Setup Guide
-
-To set up and run the Fruit Market application locally, follow these steps:
-
-**1. Prerequisites:**
-*   Node.js (LTS version recommended)
-*   Flutter SDK (stable channel recommended)
-*   MySQL Server
-*   Git
-
-**2. Backend Setup (Node.js):**
-
-a.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/rizky28eka/fruit-market.git
-    cd fruit-market/fruit_market_node
-    ```
-
-b.  **Install dependencies:**
-    ```bash
-    npm install
-    ```
-
-c.  **Database Setup:**
-    *   Create a MySQL database (e.g., `fruit_market_db`).
-    *   Import the `fruit_market_app.sql` file into your MySQL database. This file contains the necessary table schemas and initial data.
-        ```bash
-        mysql -u your_username -p fruit_market_db < fruit_market_app.sql
-        ```
-        (Replace `your_username` and `fruit_market_db` with your actual MySQL username and database name.)
-    *   Configure your database connection in `fruit_market_node/config/default.json` (create this file if it doesn't exist, or modify an existing one based on your setup).
-        ```json
-        {
-          "dbConfig": {
-            "host": "localhost",
-            "user": "your_mysql_user",
-            "password": "your_mysql_password",
-            "database": "fruit_market_db"
-          }
-        }
-        ```
-
-d.  **Start the backend server:**
-    ```bash
-    npm start
-    ```
-    The backend server should now be running, typically on `http://localhost:3000`.
-
-**3. Frontend Setup (Flutter):**
-
-a.  **Navigate to the Flutter project directory:**
-    ```bash
-    cd ../fruit_market_flutter
-    ```
-
-b.  **Get Flutter dependencies:**
-    ```bash
-    flutter pub get
-    ```
-
-c.  **Run the Flutter application:**
-    *   Ensure you have an Android emulator, iOS simulator, or a physical device connected.
-    *   Run the application:
-        ```bash
-        flutter run
-        ```
-    The Flutter application should now launch on your selected device/emulator.
-
-## Credits / Acknowledgments
-*   Rizky Eka - Project Lead / Developer
-*   (Any other contributors or resources you'd like to acknowledge)
+**Rizky Eka Haryadi**  
+[GitHub](https://github.com/Rizky28eka) · [LinkedIn](https://www.linkedin.com/in/rizky28eka/) · [Portfolio](https://heyeka.io)
